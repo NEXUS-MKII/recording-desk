@@ -10,7 +10,10 @@ under the lens and can show what the phone sees, so the presenter can check fram
 - A script can be handed over in the link: `#s=` followed by base64url of the JSON `{"id","title","text"}`.
   The part of a link after `#` is never sent to the server.
 
+Brand: PsikiQ styling by default. Add `?b=asklara` to the link for the AskLara styling (or `?b=psikiq` to switch back);
+the choice is remembered in that browser.
+
 Keys while reading: Space start and pause, Left back a paragraph, Up and Down pace, R another take,
-plus and minus text size, P picture, Esc finish.
+plus and minus text size, P picture, V picture full screen, O picture in its own window, Esc finish.
 
 v0.1 · 2 Dec 2026 · Built by PsikiQ Solutions.
