@@ -35,6 +35,7 @@ textarea{min-height:17rem;resize:vertical;line-height:1.6}
 .row>div.narrow{flex:0 1 8rem}
 .btn{background:none;border:1px solid var(--rule);border-radius:9px;padding:.5rem .8rem;font-weight:600;font-size:.86rem;cursor:pointer;color:var(--soft)}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
+a.btn{text-decoration:none;display:inline-block}
 .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.go{background:var(--teal);border-color:var(--teal);color:#fff;font-size:1.05rem;padding:.85rem 1.3rem;border-radius:11px;width:100%;margin-top:1.1rem}
 .btn.go:hover{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -129,6 +130,7 @@ footer{margin-top:2rem;font-size:.76rem;color:var(--faint)}
       <h2>2 · Picture <small>optional</small></h2>
       <p class="hint">Shows what the phone sees while it records. Pick how the phone's picture reaches this computer.</p>
       <div class="btns" style="margin-top:.7rem">
+        <a class="btn" id="srcPL" href="ms-phone:" hidden>Open Phone Link</a>
         <button class="btn" id="srcCam">Camera or capture stick</button>
         <button class="btn" id="srcWin">A window on this computer</button>
         <button class="btn" id="srcOff">Off</button>
@@ -172,7 +174,7 @@ footer{margin-top:2rem;font-size:.76rem;color:var(--faint)}
     <summary>Getting the phone's picture onto this screen</summary>
     <ul>
       <li><b>iPhone and a Mac.</b> Plug the phone into the Mac. Open QuickTime Player, choose File, New Movie Recording, click the small arrow beside the red button and pick the iPhone. A window shows the phone's screen. Then choose "A window on this computer" above and pick that QuickTime window.</li>
-      <li><b>Samsung phone and a Windows PC.</b> Open Phone Link on the PC and turn on the phone screen. Then choose "A window on this computer" above and pick the Phone Link window.</li>
+      <li><b>Samsung phone and a Windows PC.</b> Press "Open Phone Link" above (or open it from the Start menu) and click the picture of your phone's screen. Then choose "A window on this computer" and pick the Phone Link window. Phone Link needs pairing with the phone once before any of this works.</li>
       <li><b>Any phone, any computer.</b> A video adapter for the phone, an HDMI cable and a small USB capture stick. The phone then shows up here as a camera: choose "Camera or capture stick" above.</li>
     </ul>
     <p class="hint">Nothing from the picture is recorded or sent anywhere. It is only shown on this screen.</p>
@@ -322,6 +324,8 @@ footer{margin-top:2rem;font-size:.76rem;color:var(--faint)}
     msg('Pick the window that shows your phone…'); $('#camRow').hidden = true;
     try { navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (st) { use(st, 'a window on this computer'); }).catch(function (e) { msg(e && e.name === 'NotAllowedError' ? 'No window was picked.' : why(e), 'bad'); }); } catch (e) { msg(why(e), 'bad'); }
   });
+  if (/Windows/i.test(navigator.userAgent)) $('#srcPL').hidden = false;
+  $('#srcPL').addEventListener('click', function () { msg('Phone Link should open in its own window. Click the picture of your phone there, then come back and press "A window on this computer".'); });
   $('#srcOff').addEventListener('click', function () { stop(); $('#camRow').hidden = true; msg(''); });
 
   /* ---------- the roll ---------- */
