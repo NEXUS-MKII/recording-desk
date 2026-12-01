@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recording Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+:root{--blue:#018ab5;--teal:#004357;--orange:#ff914d;--bg:#eef2f5;--panel:#fff;--fg:#10262e;--soft:#4c626c;--faint:#8799a2;--rule:#d9e4e9;--chip:#f3f7f9;--accent:#018ab5;--ok:#1a8a5c;--bad:#b3452a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1418;--panel:#121d23;--fg:#e8eff2;--soft:#a6b8c0;--faint:#6f848e;--rule:#243640;--chip:#18262d;--accent:#45b7da;--ok:#4cc391;--bad:#f08a6c;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Montserrat,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+.wrap{max-width:74rem;margin:0 auto;padding:1.6rem max(16px,env(safe-area-inset-right,0px)) 3rem max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1.2rem}
+.kick{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;flex-basis:100%}
+.lede{color:var(--soft);max-width:44rem;margin:.3rem 0 0;flex-basis:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1.1rem 1.1rem 1.2rem;min-width:0}
+.card h2{font-size:1rem;font-weight:700}
+.card h2 small{font-weight:500;color:var(--faint);font-size:.8rem;margin-left:.35rem}
+.hint{font-size:.84rem;color:var(--soft);margin:.35rem 0 0}
+label.f{display:block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:.9rem 0 .3rem}
+input[type=text],select,textarea{width:100%;background:var(--chip);border:1px solid var(--rule);border-radius:9px;padding:.55rem .7rem}
+input[type=text]:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:17rem;resize:vertical;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.row>div{flex:1 1 9rem;min-width:0}
+.row>div.narrow{flex:0 1 8rem}
+.btn{background:none;border:1px solid var(--rule);border-radius:9px;padding:.5rem .8rem;font-weight:600;font-size:.86rem;cursor:pointer;color:var(--soft)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.go{background:var(--teal);border-color:var(--teal);color:#fff;font-size:1.05rem;padding:.85rem 1.3rem;border-radius:11px;width:100%;margin-top:1.1rem}
+.btn.go:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.go small{display:block;font-weight:500;font-size:.76rem;opacity:.85;margin-top:.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem}
+.meta{font-size:.8rem;color:var(--faint);margin:.4rem 0 0;min-height:1.2em}
+.meta.ok{color:var(--ok)}.meta.bad{color:var(--bad)}
+.take{display:flex;align-items:center;gap:.5rem}
+.take b{font-size:1.15rem;min-width:1.6rem;text-align:center;font-variant-numeric:tabular-nums}
+.take .btn{padding:.3rem .65rem}
+.pv{margin-top:.8rem;background:#05090b;border-radius:11px;overflow:hidden;display:grid;place-items:center;min-height:9rem;position:relative}
+.pv video{display:block;max-height:22rem;max-width:100%}
+.pv.portrait.fill video{height:22rem;aspect-ratio:9/16;object-fit:cover}
+.pv.landscape.fill video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pv .empty{color:#8799a2;font-size:.84rem;padding:1.6rem 1rem;text-align:center;max-width:22rem}
+.flip{transform:scaleX(-1)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+details.how{margin-top:1.2rem}
+details.how summary{cursor:pointer;font-weight:700;font-size:.95rem}
+details.how ol,details.how ul{color:var(--soft);font-size:.9rem;padding-left:1.2rem;margin:.5rem 0 0}
+details.how li{margin:.3rem 0}
+table.keys{border-collapse:collapse;font-size:.86rem;margin-top:.6rem;width:100%}
+table.keys td{padding:.3rem .5rem .3rem 0;border-bottom:1px solid var(--rule);color:var(--soft);vertical-align:top}
+table.keys td:first-child{white-space:nowrap;width:1%;padding-right:1rem}
+kbd{font:inherit;font-size:.78rem;font-weight:600;background:var(--chip);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:.05rem .4rem;color:var(--fg)}
+footer{margin-top:2rem;font-size:.76rem;color:var(--faint)}
+
+/* the roll screen */
+#roll{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden;cursor:none;z-index:50;--pw:0vw;--ry:19vh;--fs:56px}
+#roll.mouse{cursor:default}
+#roll[hidden]{display:none}
+#col{position:absolute;top:0;bottom:0;left:50%;width:min(64rem,calc(100vw - 2*var(--pw) - 6vw));transform:translateX(-50%)}
+#copy{position:absolute;left:0;right:0;top:0;font-size:var(--fs);line-height:1.34;font-weight:600;letter-spacing:-.005em;will-change:transform}
+#copy p{margin:0 0 .85em}
+#copy em{font-style:italic;font-weight:500;color:#cfe9f3}
+#copy p.dir{color:#7f939c;font-weight:500;font-size:.62em;letter-spacing:.02em}
+#shade{position:absolute;left:0;right:0;top:0;height:calc(var(--ry) - .25 * var(--fs));background:linear-gradient(#000 0,rgba(0,0,0,.94) 35%,rgba(0,0,0,.72) 100%);pointer-events:none}
+#mark{position:absolute;left:calc(50% - min(32rem,calc(50vw - var(--pw) - 3vw)) - 2.2vw);top:calc(var(--ry) + .32 * var(--fs));width:0;height:0;border:.28em solid transparent;border-left:.42em solid var(--orange);font-size:var(--fs);pointer-events:none}
+#pic{position:absolute;top:3vh;width:calc(var(--pw) - 1.5vw);background:#05090b;border-radius:10px;overflow:hidden;display:none}
+#roll.pic #pic{display:block}
+#roll.right #pic{right:1.5vw}#roll.left #pic{left:1.5vw}
+#pic.portrait{aspect-ratio:9/16}#pic.landscape{aspect-ratio:16/9}
+#pic video{width:100%;height:100%;display:block;object-fit:contain}
+#pic.fill video{object-fit:cover}
+#hud{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.4rem calc(.9rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.92) 45%);font-size:.9rem;color:#c5d3d9;transition:opacity .4s}
+#roll.quiet #hud{opacity:0;pointer-events:none}
+#hud b{color:#fff;font-weight:700}
+#hud .sp{flex:1}
+#hud .btn{color:#dfe9ed;border-color:#3a4b53;padding:.35rem .7rem;font-size:.8rem}
+#hud .btn:hover{border-color:#fff;color:#fff}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:var(--blue);width:0}
+#slate{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(0,0,0,.9)}
+#slate[hidden]{display:none}
+#slate .say{font-size:.9rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fa3ac}
+#slate .id{font-size:clamp(2.6rem,9vw,7rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:.2em 0}
+#slate .n{font-size:clamp(2rem,5vw,3.6rem);font-weight:700;color:var(--orange);font-variant-numeric:tabular-nums}
+#slate .sub{color:#8fa3ac;font-size:.95rem;margin-top:.8rem}
+#done{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;color:#c5d3d9;font-size:1.1rem}
+#done[hidden]{display:none}
+#done b{display:block;color:#fff;font-size:1.6rem;margin-bottom:.4rem}
+@media (prefers-reduced-motion:reduce){#hud{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="setup">
+  <div class="top">
+    <span class="kick">AskLara &nbsp;·&nbsp; Recording Desk</span>
+    <h1>Your script and your picture, on one screen</h1>
+    <p class="lede">The phone does the recording. This page scrolls the script just under the lens and shows what the phone is seeing, so you can check your framing without looking away.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1 · Script</h2>
+      <div class="row">
+        <div class="narrow"><label class="f" for="cid">Clip ID</label><input type="text" id="cid" placeholder="04-3" autocomplete="off" spellcheck="false"></div>
+        <div><label class="f" for="ttl">Title</label><input type="text" id="ttl" placeholder="Optional" autocomplete="off"></div>
+        <div><label class="f" for="saved">Saved on this computer</label><select id="saved"></select></div>
+      </div>
+      <label class="f" for="txt">Words to read</label>
+      <textarea id="txt" placeholder="Paste the script here. Leave a blank line between paragraphs.&#10;&#10;*Words between stars* show in italics. A line in [square brackets] shows as a quiet note to yourself, not something to read."></textarea>
+      <p class="meta" id="count"></p>
+      <div class="row" style="margin-top:.4rem">
+        <div><label class="f">Next take</label><div class="take"><button class="btn" id="tkm" aria-label="One take fewer">−</button><b id="tk">1</b><button class="btn" id="tkp" aria-label="One take more">+</button></div></div>
+        <div class="btns" style="justify-content:flex-end"><button class="btn" id="newb">New script</button><button class="btn" id="delb">Remove this one</button></div>
+      </div>
+      <button class="btn go" id="go">Start the take<small>Press record on the phone first. Space starts and pauses.</small></button>
+    </section>
+
+    <section class="card">
+      <h2>2 · Picture <small>optional</small></h2>
+      <p class="hint">Shows what the phone sees while it records. Pick how the phone's picture reaches this computer.</p>
+      <div class="btns" style="margin-top:.7rem">
+        <button class="btn" id="srcCam">Camera or capture stick</button>
+        <button class="btn" id="srcWin">A window on this computer</button>
+        <button class="btn" id="srcOff">Off</button>
+      </div>
+      <div id="camRow" hidden><label class="f" for="dev">Which one</label><select id="dev"></select></div>
+      <p class="meta" id="pmsg"></p>
+      <div class="pv"><video id="pv" autoplay muted playsinline hidden></video><div class="empty" id="pvEmpty">No picture yet. The teleprompter works without one.</div></div>
+      <div class="btns" style="margin-top:.7rem">
+        <button class="btn" id="oFlip">Mirror it</button>
+        <button class="btn" id="oFill">Fill the frame</button>
+        <button class="btn" id="oShape">Upright</button>
+        <button class="btn" id="oSide">On the right</button>
+      </div>
+      <label class="f" for="psz">Picture size while reading &nbsp;<span class="val" id="pszV"></span></label>
+      <input type="range" id="psz" min="12" max="34" step="1">
+
+      <h2 style="margin-top:1.4rem">3 · Reading</h2>
+      <label class="f" for="wpm">Pace &nbsp;<span class="val" id="wpmV"></span></label>
+      <input type="range" id="wpm" min="90" max="220" step="5">
+      <label class="f" for="fs">Text size &nbsp;<span class="val" id="fsV"></span></label>
+      <input type="range" id="fs" min="32" max="96" step="2">
+      <label class="f" for="cd">Count-in &nbsp;<span class="val" id="cdV"></span></label>
+      <input type="range" id="cd" min="3" max="10" step="1">
+    </section>
+  </div>
+
+  <details class="how card" open>
+    <summary>Keys while reading</summary>
+    <table class="keys">
+      <tr><td><kbd>Space</kbd> <kbd>→</kbd> <kbd>Page Down</kbd></td><td>Start, pause, carry on. A presentation clicker's forward button does the same.</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>Page Up</kbd></td><td>Back to the start of the paragraph, to say it again.</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Faster, slower.</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Another take: back to the top, take number goes up by one.</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Bigger, smaller text.</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Show or hide the picture.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Finish and come back to this page.</td></tr>
+    </table>
+  </details>
+
+  <details class="how card">
+    <summary>Getting the phone's picture onto this screen</summary>
+    <ul>
+      <li><b>iPhone and a Mac.</b> Plug the phone into the Mac. Open QuickTime Player, choose File, New Movie Recording, click the small arrow beside the red button and pick the iPhone. A window shows the phone's screen. Then choose "A window on this computer" above and pick that QuickTime window.</li>
+      <li><b>Samsung phone and a Windows PC.</b> Open Phone Link on the PC and turn on the phone screen. Then choose "A window on this computer" above and pick the Phone Link window.</li>
+      <li><b>Any phone, any computer.</b> A video adapter for the phone, an HDMI cable and a small USB capture stick. The phone then shows up here as a camera: choose "Camera or capture stick" above.</li>
+    </ul>
+    <p class="hint">Nothing from the picture is recorded or sent anywhere. It is only shown on this screen.</p>
+  </details>
+
+  <footer>Scripts and settings are kept in this browser on this computer only. Built by PsikiQ Solutions.</footer>
+</div>
+
+<div id="roll" hidden>
+  <div id="col"><div id="copy"></div></div>
+  <div id="shade"></div>
+  <div id="mark"></div>
+  <div id="pic"><video id="rv" autoplay muted playsinline></video></div>
+  <div id="done" hidden><b>End of the script</b><kbd>R</kbd> for another take &nbsp; <kbd>Esc</kbd> to finish</div>
+  <div id="hud">
+    <span><b id="hTake"></b></span>
+    <span id="hPace"></span>
+    <span id="hTime"></span>
+    <span class="sp"></span>
+    <button class="btn" id="hPlay">Pause</button>
+    <button class="btn" id="hBack">Say it again</button>
+    <button class="btn" id="hNew">Another take</button>
+    <button class="btn" id="hEnd">Finish</button>
+    <div id="bar"></div>
+  </div>
+  <div id="slate" hidden><div><div class="say">Say this out loud</div><div class="id" id="sId"></div><div class="n" id="sN"></div><div class="sub">Space to skip the count</div></div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var KEY = 'recording-desk.v1';
+  var S = { wpm: 150, fs: 56, cd: 5, side: 'right', psz: 22, shape: 'portrait', fill: true, flip: true, cur: '', scripts: {} };
+  try { var got = JSON.parse(localStorage.getItem(KEY) || 'null'); if (got && typeof got === 'object') for (var k in got) S[k] = got[k]; } catch (e) {}
+  if (!S.scripts || typeof S.scripts !== 'object') S.scripts = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- script store ---------- */
+  var cid = $('#cid'), ttl = $('#ttl'), txt = $('#txt'), saved = $('#saved');
+  function cur() { if (!S.scripts[S.cur]) S.scripts[S.cur] = { title: '', text: '', take: 0 }; return S.scripts[S.cur]; }
+  function words(t) { var m = t.replace(/\[[^\]]*\]/g, ' ').match(/[A-Za-z0-9À-ɏ][A-Za-z0-9À-ɏ'’\-]*/g); return m ? m.length : 0; }
+  function fillSaved() {
+    saved.textContent = '';
+    var ids = Object.keys(S.scripts).filter(function (id) { return id === S.cur || S.scripts[id].text; }).sort();
+    ids.forEach(function (id) {
+      var o = document.createElement('option'); o.value = id;
+      o.textContent = (id || 'Unnamed') + (S.scripts[id].title ? ' · ' + S.scripts[id].title : '');
+      if (id === S.cur) o.selected = true; saved.appendChild(o);
+    });
+  }
+  function show() {
+    var c = cur(); cid.value = S.cur; ttl.value = c.title || ''; txt.value = c.text || '';
+    $('#tk').textContent = (c.take || 0) + 1; count(); fillSaved();
+  }
+  function count() {
+    var n = words(txt.value), el = $('#count');
+    if (!n) { el.textContent = ''; return; }
+    var s = Math.round(n / S.wpm * 60);
+    el.textContent = n + ' words, about ' + (s >= 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' sec' : s + ' sec') + ' at this pace';
+  }
+  cid.addEventListener('change', function () {
+    var id = cid.value.trim(); if (id === S.cur) return;
+    var c = cur(); delete S.scripts[S.cur];
+    if (S.scripts[id] && S.scripts[id].text && !c.text) c = S.scripts[id];
+    S.cur = id; S.scripts[id] = c; save(); show();
+  });
+  ttl.addEventListener('input', function () { cur().title = ttl.value; save(); fillSaved(); });
+  txt.addEventListener('input', function () { cur().text = txt.value; save(); count(); });
+  saved.addEventListener('change', function () { S.cur = saved.value; save(); show(); });
+  $('#newb').addEventListener('click', function () { var i = 1; while (S.scripts['new-' + i]) i++; S.cur = 'new-' + i; cur(); save(); show(); cid.focus(); cid.select(); });
+  var delArmed = 0;
+  $('#delb').addEventListener('click', function () {
+    var b = this; if (Date.now() - delArmed > 4000) { delArmed = Date.now(); b.textContent = 'Press again to remove'; setTimeout(function () { b.textContent = 'Remove this one'; }, 4000); return; }
+    delete S.scripts[S.cur]; S.cur = Object.keys(S.scripts).sort()[0] || ''; delArmed = 0; b.textContent = 'Remove this one'; save(); show();
+  });
+  $('#tkm').addEventListener('click', function () { var c = cur(); c.take = Math.max(0, (c.take || 0) - 1); save(); show(); });
+  $('#tkp').addEventListener('click', function () { var c = cur(); c.take = (c.take || 0) + 1; save(); show(); });
+
+  /* a script handed over in the link: #s=<base64url of JSON {id,title,text}> */
+  (function () {
+    var m = /[#&]s=([A-Za-z0-9_\-]+)/.exec(location.hash); if (!m) return;
+    try {
+      var bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+      var bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(bytes));
+      var id = String(o.id || '').slice(0, 40), text = String(o.text || '').slice(0, 60000);
+      if (text) { var old = S.scripts[id] || {}; S.scripts[id] = { title: String(o.title || '').slice(0, 160), text: text, take: old.take || 0 }; S.cur = id; save(); }
+    } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  })();
+
+  /* ---------- settings ---------- */
+  function bind(id, key, fmt) {
+    var el = $('#' + id), v = $('#' + id + 'V'); el.value = S[key];
+    function paint() { v.textContent = fmt(S[key]); }
+    el.addEventListener('input', function () { S[key] = +el.value; paint(); save(); count(); layout(); }); paint();
+    return paint;
+  }
+  var paintWpm = bind('wpm', 'wpm', function (v) { return v + ' words a minute'; });
+  var paintFs = bind('fs', 'fs', function (v) { return v; });
+  bind('cd', 'cd', function (v) { return v + ' seconds'; });
+  bind('psz', 'psz', function (v) { return v < 18 ? 'small' : v < 27 ? 'medium' : 'large'; });
+  function toggles() {
+    $('#oFlip').classList.toggle('on', S.flip); $('#oFill').classList.toggle('on', S.fill);
+    $('#oShape').textContent = S.shape === 'portrait' ? 'Upright' : 'Wide'; $('#oSide').textContent = S.side === 'right' ? 'On the right' : 'On the left';
+    pv.classList.toggle('flip', S.flip); rv.classList.toggle('flip', S.flip);
+    var pic = $('#pic'); pic.className = S.shape + (S.fill ? ' fill' : ''); $('.pv').className = 'pv ' + S.shape + (S.fill ? ' fill' : ''); layout();
+  }
+  $('#oFlip').addEventListener('click', function () { S.flip = !S.flip; save(); toggles(); });
+  $('#oFill').addEventListener('click', function () { S.fill = !S.fill; save(); toggles(); });
+  $('#oShape').addEventListener('click', function () { S.shape = S.shape === 'portrait' ? 'landscape' : 'portrait'; save(); toggles(); });
+  $('#oSide').addEventListener('click', function () { S.side = S.side === 'right' ? 'left' : 'right'; save(); toggles(); });
+
+  /* ---------- picture ---------- */
+  var pv = $('#pv'), rv = $('#rv'), stream = null, picOn = true;
+  function msg(t, cls) { var el = $('#pmsg'); el.textContent = t || ''; el.className = 'meta' + (cls ? ' ' + cls : ''); }
+  function stop() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; pv.srcObject = null; rv.srcObject = null; pv.hidden = true; $('#pvEmpty').hidden = false; layout(); }
+  function use(st, label) {
+    stop(); stream = st; pv.srcObject = st; rv.srcObject = st; pv.hidden = false; $('#pvEmpty').hidden = true; msg('Showing: ' + label, 'ok');
+    st.getVideoTracks()[0].addEventListener('ended', function () { if (stream === st) { stop(); msg('The picture stopped. Pick it again to bring it back.', 'bad'); } });
+    layout();
+  }
+  function why(e) {
+    if (!navigator.mediaDevices) return 'This browser cannot show a picture here. Try Chrome or Edge.';
+    if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return 'The browser was not given permission. Allow it when asked, or check the site settings beside the address.';
+    if (e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError')) return 'No camera or capture stick was found. Check the cable and try again.';
+    if (e && e.name === 'NotReadableError') return 'That device is busy in another app. Close the other app and try again.';
+    return 'That did not work' + (e && e.message ? ': ' + e.message : '.');
+  }
+  function startCam(id) {
+    var c = { audio: false, video: id ? { deviceId: { exact: id }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { width: { ideal: 1920 }, height: { ideal: 1080 } } };
+    return navigator.mediaDevices.getUserMedia(c).then(function (st) {
+      var tr = st.getVideoTracks()[0]; use(st, tr.label || 'camera');
+      return navigator.mediaDevices.enumerateDevices().then(function (list) {
+        var dev = $('#dev'); dev.textContent = ''; var now = (tr.getSettings && tr.getSettings().deviceId) || id;
+        list.filter(function (d) { return d.kind === 'videoinput'; }).forEach(function (d, i) {
+          var o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || 'Camera ' + (i + 1); if (d.deviceId === now) o.selected = true; dev.appendChild(o);
+        });
+        $('#camRow').hidden = false;
+      });
+    });
+  }
+  $('#srcCam').addEventListener('click', function () { msg('Asking the browser…'); try { startCam('').catch(function (e) { msg(why(e), 'bad'); }); } catch (e) { msg(why(e), 'bad'); } });
+  $('#dev').addEventListener('change', function () { startCam(this.value).catch(function (e) { msg(why(e), 'bad'); }); });
+  $('#srcWin').addEventListener('click', function () {
+    msg('Pick the window that shows your phone…'); $('#camRow').hidden = true;
+    try { navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (st) { use(st, 'a window on this computer'); }).catch(function (e) { msg(e && e.name === 'NotAllowedError' ? 'No window was picked.' : why(e), 'bad'); }); } catch (e) { msg(why(e), 'bad'); }
+  });
+  $('#srcOff').addEventListener('click', function () { stop(); $('#camRow').hidden = true; msg(''); });
+
+  /* ---------- the roll ---------- */
+  var roll = $('#roll'), copy = $('#copy'), y = 0, max = 0, pps = 0, playing = false, ended = false, last = 0, t0 = 0, spent = 0, raf = 0, slateT = 0, lock = null, quietT = 0;
+  function render(text) {
+    copy.textContent = '';
+    text.split(/\n\s*\n/).forEach(function (par) {
+      par = par.replace(/\s*\n\s*/g, ' ').trim(); if (!par) return;
+      var p = document.createElement('p'); if (/^\[[^\]]*\]$/.test(par)) { p.className = 'dir'; par = par.slice(1, -1); }
+      par.split(/(\*[^*\n]+\*)/).forEach(function (bit) {
+        if (/^\*[^*]+\*$/.test(bit)) { var em = document.createElement('em'); em.textContent = bit.slice(1, -1); p.appendChild(em); }
+        else if (bit) p.appendChild(document.createTextNode(bit));
+      });
+      copy.appendChild(p);
+    });
+  }
+  function ry() { return roll.clientHeight * 0.19; }
+  function layout() {
+    var show = !!stream && picOn;
+    roll.classList.toggle('pic', show); roll.classList.toggle('right', S.side === 'right'); roll.classList.toggle('left', S.side !== 'right');
+    roll.style.setProperty('--pw', show ? S.psz + 'vw' : '0vw'); roll.style.setProperty('--fs', S.fs + 'px');
+    if (roll.hidden) return;
+    var frac = max ? y / max : 0;
+    max = Math.max(1, copy.scrollHeight - S.fs * 0.6);
+    var n = Math.max(1, words(cur().text)); pps = max / (n / S.wpm * 60);
+    y = frac * max; paint();
+  }
+  function paint() {
+    copy.style.transform = 'translateY(' + (ry() - y).toFixed(1) + 'px)';
+    $('#bar').style.width = (100 * y / max).toFixed(2) + '%';
+    var left = Math.max(0, Math.round((max - y) / pps));
+    $('#hTime').textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) + ' to go';
+    $('#hPace').textContent = S.wpm + ' words a minute';
+  }
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (!playing) { last = now; return; }
+    var dt = Math.min(1, (now - last) / 1000); last = now; y += pps * dt;
+    if (y >= max) { y = max; playing = false; ended = true; $('#done').hidden = false; wake(); hud(); }
+    paint();
+  }
+  function hud() { $('#hPlay').textContent = playing ? 'Pause' : 'Carry on'; roll.classList.remove('quiet'); clearTimeout(quietT); if (playing) quietT = setTimeout(function () { roll.classList.add('quiet'); roll.classList.remove('mouse'); }, 2600); }
+  function wake() { try { if (navigator.wakeLock && !lock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () {}); } catch (e) {} }
+  function play(on) { if (ended && on) return; playing = on; last = performance.now(); hud(); }
+  function slate() {
+    var c = cur(), n = S.cd; clearInterval(slateT); playing = false; ended = false; y = 0; $('#done').hidden = true;
+    $('#sId').textContent = (S.cur && !/^new-\d+$/.test(S.cur) ? S.cur + ', ' : '') + 'take ' + c.take;
+    $('#hTake').textContent = (S.cur && !/^new-\d+$/.test(S.cur) ? S.cur + ' · ' : '') + 'take ' + c.take;
+    $('#sN').textContent = n; $('#slate').hidden = false; paint(); hud();
+    slateT = setInterval(function () { n--; if (n <= 0) { begin(); } else $('#sN').textContent = n; }, 1000);
+  }
+  function begin() { clearInterval(slateT); slateT = 0; $('#slate').hidden = true; play(true); }
+  function newTake() { var c = cur(); c.take = (c.take || 0) + 1; save(); slate(); }
+  function open() {
+    if (!words(txt.value)) { $('#count').textContent = 'Paste a script first.'; $('#count').className = 'meta bad'; txt.focus(); return; }
+    $('#count').className = 'meta'; render(cur().text); roll.hidden = false; document.body.style.overflow = 'hidden';
+    try { var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    wake(); y = 0; max = 0; layout(); if (!raf) raf = requestAnimationFrame(tick); newTake();
+    setTimeout(layout, 350);
+  }
+  function close() {
+    clearInterval(slateT); slateT = 0; playing = false; cancelAnimationFrame(raf); raf = 0; roll.hidden = true; document.body.style.overflow = '';
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    try { if (lock) lock.release(); } catch (e) {} show();
+  }
+  function back() {
+    var line = y, target = 0, ps = copy.children;
+    for (var i = 0; i < ps.length; i++) { if (ps[i].offsetTop < line - S.fs * 0.9) target = ps[i].offsetTop; }
+    y = target; ended = false; $('#done').hidden = true; paint(); hud();
+  }
+  function pace(d) { S.wpm = Math.min(220, Math.max(90, S.wpm + d)); $('#wpm').value = S.wpm; paintWpm(); save(); layout(); hud(); }
+  function size(d) { S.fs = Math.min(96, Math.max(32, S.fs + d)); $('#fs').value = S.fs; paintFs(); save(); layout(); hud(); }
+  $('#go').addEventListener('click', open);
+  $('#hPlay').addEventListener('click', function () { if (slateT) begin(); else play(!playing); });
+  $('#hBack').addEventListener('click', back); $('#hNew').addEventListener('click', newTake); $('#hEnd').addEventListener('click', close);
+  roll.addEventListener('mousemove', function () { roll.classList.add('mouse'); hud(); });
+  window.addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', function () { setTimeout(layout, 120); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !roll.hidden) wake(); });
+  document.addEventListener('keydown', function (e) {
+    if (roll.hidden) return;
+    var k = e.key;
+    if (k === ' ' || k === 'ArrowRight' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); if (slateT) begin(); else play(!playing); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); back(); }
+    else if (k === 'ArrowUp') { e.preventDefault(); pace(5); }
+    else if (k === 'ArrowDown') { e.preventDefault(); pace(-5); }
+    else if (k === '+' || k === '=') size(4);
+    else if (k === '-' || k === '_') size(-4);
+    else if (k === 'r' || k === 'R') newTake();
+    else if (k === 'p' || k === 'P') { picOn = !picOn; layout(); }
+    else if (k === 'Escape') close();
+  });
+
+  toggles(); show();
+})();
+</script>
+</body>
+</html>
