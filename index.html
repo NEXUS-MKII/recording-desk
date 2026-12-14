@@ -8,8 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
 <script>
-/* Brand: PsikiQ by default. ?b=asklara (or ?b=psikiq) switches, and the choice is remembered in this browser. */
-(function () { var b = null; try { var m = /[?&]b=([a-z]+)/.exec(location.search); b = m && m[1]; if (b) localStorage.setItem('recording-desk.brand', b); else b = localStorage.getItem('recording-desk.brand'); } catch (e) {} document.documentElement.setAttribute('data-brand', b === 'asklara' ? 'asklara' : 'psikiq'); })();
+/* Brand is set by where the page lives, never by a remembered choice: the root is PsikiQ, /asklara/ is AskLara.
+   An old link to the root with ?b=asklara is sent on to /asklara/ with its script intact. */
+(function () { var inLara = /\/asklara\/(index\.html)?$/.test(location.pathname); try { localStorage.removeItem('recording-desk.brand'); } catch (e) {}
+  if (!inLara && /[?&]b=asklara\b/.test(location.search)) { location.replace(location.pathname.replace(/index\.html$/, '') + 'asklara/' + location.hash); return; }
+  document.documentElement.setAttribute('data-brand', inLara ? 'asklara' : 'psikiq'); })();
 </script>
 <style>
 :root{--font:"Chakra Petch",-apple-system,"Segoe UI",sans-serif;--display:Oswald,"Chakra Petch",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -241,7 +244,7 @@ footer{margin-top:2rem;font-size:.76rem;color:var(--faint)}
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var KEY = 'recording-desk.v1';
+  var KEY = document.documentElement.getAttribute('data-brand') === 'asklara' ? 'recording-desk.v1' : 'recording-desk.psikiq.v1'; /* saved scripts are kept apart per brand */
   var S = { wpm: 150, fs: 56, cd: 5, side: 'right', psz: 22, shape: 'portrait', fill: true, flip: true, cur: '', scripts: {} };
   try { var got = JSON.parse(localStorage.getItem(KEY) || 'null'); if (got && typeof got === 'object') for (var k in got) S[k] = got[k]; } catch (e) {}
   if (!S.scripts || typeof S.scripts !== 'object') S.scripts = {};
